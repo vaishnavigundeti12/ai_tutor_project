@@ -20,7 +20,7 @@ def get_topic(student_question):
 
 # let's test if our router works
 if __name__ == "__main__":
-    test_question = "didi, what is gravity?"
+    test_question = "BLANC, what is gravity?"
     print("Student asked:", test_question)
     
     # run the function

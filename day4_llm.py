@@ -31,7 +31,7 @@ def get_ai_answer(student_question):
     
     # 5. Build the prompt for the AI
     prompt = f"""
-    You are 'Didi', a friendly AI tutor for students in rural India.
+    You are 'BLANC', a friendly AI tutor for students in rural India.
     Answer the student's question using ONLY the provided text. Keep it simple and encouraging.
     
     Text: {pruned_text}
@@ -39,23 +39,23 @@ def get_ai_answer(student_question):
     """
     
     # 6. Generate the answer (WITH ERROR HANDLING!)
-    print("Didi is thinking...\n")
+    print("BLANC is thinking...\n")
     try:
         # We use 1.5-flash as it is the most stable free-tier model
         response = client.models.generate_content(
             model='gemini-1.5-flash',
             contents=prompt
         )
-        print(f"🤖 DIDI SAYS:\n{response.text}\n")
+        print(f"🤖 BLANC SAYS:\n{response.text}\n")
         return response.text
         
     except errors.ClientError as e:
         # If the API throws a 429 Quota Error, we catch it here!
         print("⚠️ API quota exhausted or busy! Switching to Offline Mode.")
-        fallback_answer = f"🤖 DIDI SAYS (Offline):\nBased on my books, {pruned_text.lower()} Keep up the great studying!"
+        fallback_answer = f"🤖 BLANC SAYS (Offline):\nBased on my books, {pruned_text.lower()} Keep up the great studying!"
         print(fallback_answer + "\n")
         return fallback_answer
 
 # Let's test the whole pipeline!
 if __name__ == "__main__":
-    get_ai_answer("didi, how do plants get their food from sunlight?")
+    get_ai_answer("BLANC, how do plants get their food from sunlight?")

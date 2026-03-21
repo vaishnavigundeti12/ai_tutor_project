@@ -39,7 +39,7 @@ def search_with_pruning(student_query):
 # Let's test it out!
 if __name__ == "__main__":
     # Test 1: A biology question
-    search_with_pruning("didi, how do plants get their food from sunlight?")
+    search_with_pruning("BLANC, how do plants get their food from sunlight?")
     
     # Test 2: A history question
     search_with_pruning("who ruled the mughal empire?")
